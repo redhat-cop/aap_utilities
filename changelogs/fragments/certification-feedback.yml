@@ -4,9 +4,6 @@ bugfixes:
     aap_password_rotate and aap_secret_rotate - expose TLS certificate verification as a role
     variable (aap_password_rotate_validate_certs, aap_secret_rotate_validate_certs) instead of
     hard-coding validate_certs in the post-rotation API and health checks.
-  - >-
-    meta/execution-environment.yml - reference meta/ee-requirements.txt so ansible-builder picks
-    up the pywinrm requirements the kerberos role needs inside execution environments.
 minor_changes:
   - >-
     aap_password_rotate and aap_secret_rotate - certificate verification now defaults to
