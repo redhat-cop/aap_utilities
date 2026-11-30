@@ -34,6 +34,7 @@ Rotate database encryption secret keys across all Ansible Automation Platform 2.
 | `aap_secret_rotate_components` | `[controller, hub, eda, gateway]` | Components to rotate, in order. Gateway should be last (session invalidation). |
 | `aap_secret_rotate_deployment_type` | `""` (auto-detect) | `podman` or `operator`. Auto-detected if empty. |
 | `aap_secret_rotate_dry_run` | `false` | Report what would change without writing. Components that support native `--dry-run` (Gateway, EDA) will use it. |
+| `aap_secret_rotate_validate_certs` | `true` | Verify TLS certificates for the post-rotation health check. Set to `false` when the deployment uses self-signed certificates, for example the default podman install reached at `https://localhost`. |
 | `aap_secret_rotate_backup_dir` | `{{ playbook_dir }}/secret_backups/{{ date }}` | Directory on the control node for key backups. |
 
 ### Custom Keys

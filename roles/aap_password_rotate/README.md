@@ -208,6 +208,11 @@ After rotation, the role automatically verifies:
 3. Controller, Hub, and EDA APIs respond
 4. DB connectivity with new passwords (podman only)
 
+TLS certificates are verified during these checks (`aap_password_rotate_validate_certs`, default `true`).
+Podman deployments are verified through `https://localhost`, which does not match the
+installer-generated certificate, so set `aap_password_rotate_validate_certs: false` (or supply a
+certificate that covers `localhost`) when the deployment uses self-signed certificates.
+
 ## Related
 
 - `aap_secret_rotate`: Rotates SECRET_KEY (encryption keys) across AAP components
