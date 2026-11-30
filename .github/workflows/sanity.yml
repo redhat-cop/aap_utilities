@@ -11,4 +11,4 @@ permissions:
 
 jobs:
   sanity:
-    uses: ansible/ansible-content-actions/.github/workflows/sanity.yaml@c105d6b8b887a36219224da17adc7518aab2401d # main
+    uses: ansible/ansible-content-actions/.github/workflows/sanity.yaml@200ecc2700e264c0fd90c78f73de9a9900211dbd # main
