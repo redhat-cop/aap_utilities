@@ -1,18 +1,25 @@
 ---
 bugfixes:
   - >-
-    galaxy.yml - declare redhat.openshift as a collection dependency so ansible-builder
-    pulls it into execution environments for aap_ocp_install.
+    aap_password_rotate and aap_secret_rotate - expose TLS certificate verification as a role
+    variable (aap_password_rotate_validate_certs, aap_secret_rotate_validate_certs) instead of
+    hard-coding validate_certs in the post-rotation API and health checks.
   - >-
-    aap_password_rotate and aap_secret_rotate - expose validate_certs as a role
-    variable defaulting to true for post-rotation verification tasks.
+    meta/execution-environment.yml - reference meta/ee-requirements.txt so ansible-builder picks
+    up the pywinrm requirements the kerberos role needs inside execution environments.
 minor_changes:
   - >-
-    README - document Python 3.9+ requirement, align collection dependency table,
-    fix aap_ocp_install role name, and make Automation Hub the primary install path.
+    aap_password_rotate and aap_secret_rotate - certificate verification now defaults to
+    ``true``; set the new variables to ``false`` when the deployment is reached with the
+    installer-generated self-signed certificate, for example the podman deployment at
+    ``https://localhost``.
   - >-
-    Ship .ansible-lint in the collection artifact and skip yaml[line-length] and
-    changelogs/ lint noise.
+    aap_ocp_install - ``redhat.openshift`` is declared in the role meta (it is published on
+    Automation Hub only, so it is not a Galaxy collection dependency) and is now documented as
+    required in the README dependency table.
   - >-
-    meta/ee-requirements.txt - declare pywinrm dependencies for kerberos role execution
-    environments.
+    README - document the ansible-core and Python requirements, align the collection dependency
+    table, fix the aap_ocp_install role name, and make Automation Hub the primary install path.
+  - >-
+    Ship .ansible-lint in the collection artifact and use mocked roles/modules so in-collection
+    example and test playbooks stay linted.

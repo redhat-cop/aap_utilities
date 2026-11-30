@@ -24,7 +24,7 @@ We are on the Ansible Forums and Matrix, if you want to discuss something, ask f
 
 ## Requirements
 
-* Python 3.9 or later on the Ansible control node.
+* Ansible core 2.16 or later, which requires Python 3.10 or later on the Ansible control node.
 
 The following collections are required to use this collection if you are using the OpenShift specific roles.
 
@@ -34,6 +34,10 @@ The following collections are required to use this collection if you are using t
 | containers.podman | 1.7.0           |
 | kubernetes.core   | 6.0.0           |
 | redhat.openshift  | 4.0.2           |
+
+`redhat.openshift` is published on Automation Hub only, so it cannot be declared as a Galaxy
+collection dependency. Install it from Automation Hub (or let your execution environment image
+provide it) before using the `aap_ocp_install` roles.
 
 > ⚠️ **IMPORTANT**
 >
@@ -81,7 +85,7 @@ You can also include it in a `requirements.yml` file and install it with `ansibl
 ---
 collections:
   - name: infra.aap_utilities
-    source: https://console.redhat.com/api/automation-hub/
+    source: https://console.redhat.com/api/automation-hub/content/published/
     # If you need a specific version of the collection, you can specify like this:
     # version: ...
 ```

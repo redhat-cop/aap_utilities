@@ -7,13 +7,18 @@
 exclude_paths:
   - .github/
   - changelogs/
-  - roles/aap_manage_containerized_services/example_playbook.yml
-  - roles/aap_secret_rotate/tests/
 use_default_rules: true
 offline: true
 
 mock_modules:
   - redhat.openshift.openshift_auth
+# In-collection example/test playbooks reference the collection's own roles by
+# FQCN, which ansible-lint cannot resolve when linting straight from the
+# repository checkout (the collection is not installed under that path).
+# Mocking the roles keeps those playbooks linted instead of excluding them.
+mock_roles:
+  - infra.aap_utilities.aap_manage_containerized_services
+  - infra.aap_utilities.aap_secret_rotate
 # https://github.com/ansible/ansible-lint/issues/808
 #  with verbosity set to 1, its dumping 'unknown file type messages'
 # verbosity: 1
