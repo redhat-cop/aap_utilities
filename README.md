@@ -43,7 +43,7 @@ provide it) before using the `aap_ocp_install` roles.
 >
 > To install this collection ensure that access to Automation Hub is configured or required collections are already installed.
 
-The `aap_ocp_install` role requires the `kubernetes` (version 12.0.0 or later) Python module to be installed.
+The `aap_ocp_install` role requires the `kubernetes` (version 24.2.0 or later) Python module to be installed.
 
 ## Links to Ansible Automation Platform Collections
 
