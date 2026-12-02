@@ -267,3 +267,67 @@ releases:
     - aap_password_rotate-new-role.yml
     - aap_secret_rotate-new-role.yml
     release_date: '2026-09-09'
+  4.1.0:
+    changes:
+      bugfixes:
+      - aap_ocp_install - Check EDA readiness through the platform gateway status
+        endpoint in unified and individual deployments and wait for HTTP 200 with
+        a good health status (https://github.com/redhat-cop/aap_utilities/issues/402).
+      - aap_password_rotate and aap_secret_rotate - expose TLS certificate verification
+        as a role variable (aap_password_rotate_validate_certs, aap_secret_rotate_validate_certs)
+        instead of hard-coding validate_certs in the post-rotation API and health
+        checks.
+      - aap_secret_rotate - Add ``aap_secret_rotate_operator_namespace`` for layouts
+        where AAP operators run in a different namespace from the workloads. Move
+        the ``EDA_DB_ROTATION_KEY`` capability probe into preflight so unsupported
+        images fail before any pause or rotation (https://github.com/redhat-cop/aap_utilities/pull/393).
+      - 'aap_secret_rotate - Fix ESO discovery to distinguish a missing CRD (``api_found:
+        false``) from real API errors (auth, connectivity). Let auth and connectivity
+        errors fail the play instead of silently treating them as ``ESO not installed``.
+        Check ``api_found`` when ``aap_secret_rotate_eso_managed`` is forced true
+        to select the correct API version (https://github.com/redhat-cop/aap_utilities/pull/393).'
+      - aap_secret_rotate - Move ESO pause inside the ``block``/``always`` structure.
+        Restore ESO when no secrets were written (safe resume). Emit explicit recovery
+        instructions with controller names, namespaces, and original replica counts
+        when ESO must stay paused after failure (https://github.com/redhat-cop/aap_utilities/pull/393).
+      - aap_secret_rotate - Resolve implicit ExternalSecret target names. When ``spec.target.name``
+        is absent, the effective target defaults to the ExternalSecret's own ``metadata.name``.
+        Match only against component secrets actually being rotated to avoid pausing
+        ESO for unrelated ExternalSecrets (https://github.com/redhat-cop/aap_utilities/pull/393).
+      - aap_secret_rotate - Tighten operator selection from broad ``operator.*manager``
+        regex to known AAP operator deployment name prefixes per component. Exclude
+        unrelated operators and validate coverage for the requested components (https://github.com/redhat-cop/aap_utilities/pull/393).
+      - aap_secret_rotate - Use ``EDA_DB_ROTATION_KEY`` instead of ``EDA_SECRET_KEY``
+        for operator custom key rotation to avoid Dynaconf conflict. Detect support
+        at runtime and fail early on builds older than AAP 2.7.4 (https://github.com/redhat-cop/aap_utilities/pull/393).
+      - 'aap_secret_rotate - Use ``kubernetes.core.k8s`` server-side apply with ``force_conflicts``
+        and base64 ``data`` instead of shell ``kubectl`` with ``stringData``. Protect
+        the apply task with ``no_log: true``. Raise the ``kubernetes.core`` dependency
+        floor to ``>=6.0.0`` and probe server-side apply in check mode before any
+        database re-encryption (https://github.com/redhat-cop/aap_utilities/pull/393).'
+      - aap_secret_rotate - Wait for controller pods to fully terminate (not just
+        ``spec.replicas=0``) before proceeding with secret writes. A remaining controller
+        pod can still reconcile during rotation (https://github.com/redhat-cop/aap_utilities/pull/393).
+      - aap_secret_rotate - Wrap operator rotation in ``block``/``always`` so operators
+        are restored even if rotation fails partway. Nest ESO restore in an independent
+        ``always`` so a failed operator resume cannot leave ESO scaled down when no
+        secrets were written. Verify replicas reach 0 and pods terminate before proceeding
+        with secret writes, requiring ``rc == 0`` on pause verification commands (https://github.com/redhat-cop/aap_utilities/pull/393).
+      minor_changes:
+      - README - document the ansible-core and Python requirements, align the collection
+        dependency table, fix the aap_ocp_install role name, and make Automation Hub
+        the primary install path.
+      - Ship .ansible-lint in the collection artifact and use mocked roles/modules
+        so in-collection example and test playbooks stay linted.
+      - aap_ocp_install - ``redhat.openshift`` is declared in the role meta (it is
+        published on Automation Hub only, so it is not a Galaxy collection dependency)
+        and is now documented as required in the README dependency table.
+      - aap_password_rotate and aap_secret_rotate - certificate verification now defaults
+        to ``true``; set the new variables to ``false`` when the deployment is reached
+        with the installer-generated self-signed certificate, for example the podman
+        deployment at ``https://localhost``.
+    fragments:
+    - aap_ocp_install-eda-gateway-readiness.yml
+    - certification-feedback.yml
+    - fix-eda-custom-key-env-var.yml
+    release_date: '2026-12-01'
